@@ -1,0 +1,562 @@
+:root {
+  --zevara-ivory: #FBF5F2;
+  --zevara-blush: #F3E6DE;
+  --zevara-taupe: #3E2F2A;
+  --zevara-brown: #3A2420;
+  --zevara-red: #7A1F2B;
+  --zevara-burgundy: #2B171C;
+  --zevara-gold: #C9A227;
+  --zevara-border: rgba(62, 47, 42, 0.14);
+  --zevara-radius: 0px;
+  --zevara-letter-spacing-wide: 0.18em;
+}
+
+/* ==========================================================================
+   Announcement Bar (Figma: 38px desktop / ~58px mobile, #3A2420 bg, #FBF5F2 text)
+   ========================================================================== */
+.announcement-bar-section .utility-bar {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.announcement-bar-section .utility-bar__grid,
+.announcement-bar-section .utility-bar__grid.page-width {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-bar-section .announcement-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.announcement-bar-section .announcement-bar__message {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  color: rgb(var(--color-foreground));
+  padding: 9px 16px;
+  margin: 0;
+}
+
+.announcement-bar-section .announcement-bar__link {
+  justify-content: center;
+  width: auto;
+  text-decoration: none;
+}
+
+.announcement-bar-section .announcement-bar__link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media screen and (min-width: 990px) {
+  .announcement-bar-section .utility-bar {
+    height: 38px;
+    min-height: 38px;
+  }
+
+  .announcement-bar-section .announcement-bar__message {
+    white-space: nowrap;
+    padding: 9px 16px;
+  }
+}
+
+/* ==========================================================================
+   Header Wrapper & Navigation (Figma: 80px desktop / 64px mobile, no border/shadow)
+   ========================================================================== */
+.section-header.shopify-section-group-header-group {
+  position: relative;
+  margin-bottom: 0;
+}
+
+.header-wrapper {
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.header-wrapper--border-bottom {
+  border-bottom: none;
+}
+
+/* Mobile 390px: 64px high, 12px side padding, hamburger left / wordmark centre / search + bag right */
+.header.page-width {
+  max-width: 100%;
+  width: 100%;
+  min-height: 64px;
+  height: 64px;
+  padding: 0 12px;
+  display: grid;
+  grid-template-areas: 'left-icons heading icons';
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 8px;
+}
+
+.header header-drawer {
+  grid-area: left-icons;
+  justify-self: start;
+  margin-left: 0;
+}
+
+.header > .header__search {
+  display: none;
+}
+
+.header__heading,
+.header__heading-link {
+  grid-area: heading;
+  justify-self: center;
+  text-align: center;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.header__heading-link .h2 {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  color: rgb(var(--color-foreground));
+  display: inline-block;
+  margin: 0;
+}
+
+.header__heading-link:hover .h2 {
+  opacity: 0.78;
+}
+
+.header__icons {
+  grid-area: icons;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 0;
+}
+
+.header__icon,
+.header__icon--cart .icon,
+shopify-account.header__icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  color: rgb(var(--color-foreground));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header__icon .svg-wrapper {
+  width: 44px;
+  height: 44px;
+}
+
+.header__icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.header__icon:hover {
+  opacity: 0.7;
+}
+
+.header__icon:hover .icon {
+  transform: none;
+}
+
+.header__icon--cart {
+  margin-right: 0;
+  position: relative;
+}
+
+/* Hide account icon in mobile bar (moved inside drawer) */
+@media screen and (max-width: 989px) {
+  .header__icons shopify-account.header__icon,
+  .header__icons .header__icon--account {
+    display: none;
+  }
+}
+
+/* Discreet cart count bubble */
+.header__icon--cart .cart-count-bubble {
+  background-color: var(--zevara-brown);
+  color: var(--zevara-ivory);
+  font-family: var(--font-body-family);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  bottom: auto;
+  top: 6px;
+  left: auto;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Desktop 1440px: 80px high, 40px side padding, logo left / menu centre / icons right */
+@media screen and (min-width: 990px) {
+  .header.page-width {
+    height: 80px;
+    min-height: 80px;
+    padding: 0 40px;
+  }
+
+  .header.header--middle-left {
+    grid-template-areas: 'heading navigation icons';
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: 24px;
+  }
+
+  .header.header--middle-left .header__heading,
+  .header.header--middle-left .header__heading-link {
+    grid-area: heading;
+    justify-self: start;
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .header.header--middle-left .header__inline-menu {
+    grid-area: navigation;
+    justify-self: center;
+    margin: 0;
+  }
+
+  .header__inline-menu .list-menu--inline {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 28px;
+  }
+
+  .header__inline-menu .header__menu-item {
+    font-family: var(--font-body-family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: rgb(var(--color-foreground));
+    padding: 8px 0;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .header__inline-menu .header__menu-item span {
+    text-decoration: none;
+  }
+
+  .header__inline-menu .header__menu-item:hover,
+  .header__inline-menu .header__active-menu-item {
+    opacity: 0.72;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+
+  .header__inline-menu .header__menu-item:hover span,
+  .header__inline-menu .header__active-menu-item {
+    text-decoration: none;
+  }
+
+  .header__inline-menu summary.list-menu__item {
+    padding-right: 18px;
+  }
+
+  .header__inline-menu .header__menu-item .icon-caret {
+    right: 0;
+  }
+
+  .header.header--middle-left .header__icons {
+    grid-area: icons;
+    justify-self: end;
+  }
+}
+
+/* ==========================================================================
+   Mobile Drawer (ivory bg, sentence-case DM Sans links, fine dividers)
+   ========================================================================== */
+.menu-drawer {
+  background-color: var(--zevara-ivory);
+  color: var(--zevara-brown);
+}
+
+.menu-drawer__menu-item {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--zevara-brown);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--zevara-border);
+}
+
+.menu-drawer__menu-item:hover,
+.menu-drawer__menu-item--active {
+  background-color: transparent;
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.menu-drawer__utility-links {
+  background-color: var(--zevara-ivory);
+  padding: 16px 20px;
+  border-top: 1px solid var(--zevara-border);
+}
+
+.menu-drawer__account {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--zevara-brown);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.menu-drawer__account .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.menu-drawer__account:hover {
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   ZEVARA Hero Section (Figma: 1440px height 640px, radius 24px, gap 14px)
+   ========================================================================== */
+.zevara-hero {
+  background-color: rgb(var(--color-background));
+  padding: 0 20px;
+}
+
+.zevara-hero__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.zevara-hero__panel {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Mobile 390px: media panel first (top), text panel below */
+.zevara-hero__panel--media {
+  order: 1;
+  background-color: var(--zevara-hero-placeholder-bg, #DCBBAD);
+  min-height: 360px;
+  height: 360px;
+  position: relative;
+}
+
+.zevara-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zevara-hero__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.zevara-hero__placeholder-text {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0;
+  color: #5A3F37;
+}
+
+.zevara-hero__panel--text {
+  order: 2;
+  background-color: var(--zevara-hero-panel-bg, #F3E3DC);
+  padding: 32px 24px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.zevara-hero__content {
+  width: 100%;
+  max-width: 512px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.zevara-hero__eyebrow {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #76594F;
+  margin: 0;
+}
+
+.zevara-hero__heading {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: clamp(42px, 5.28vw, 76px);
+  line-height: 1.026;
+  letter-spacing: -0.02em;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.zevara-hero__heading em {
+  font-style: italic;
+}
+
+.zevara-hero__body {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #5A3F37;
+  max-width: 440px;
+  margin: 0;
+}
+
+.zevara-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+}
+
+.zevara-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.zevara-hero__btn--primary {
+  background-color: var(--zevara-brown, #3A2420);
+  color: var(--zevara-ivory, #FBF5F2);
+}
+
+.zevara-hero__btn--secondary {
+  background-color: var(--zevara-hero-btn-secondary-bg, #E7C3B5);
+  color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-hero__btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.zevara-hero__btn:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-hero__btn {
+    transition: none;
+  }
+
+  .zevara-hero__btn:hover {
+    transform: none;
+  }
+}
+
+/* Tablet / Desktop (990px+) */
+@media screen and (min-width: 990px) {
+  .zevara-hero {
+    padding: 0 40px;
+  }
+
+  .zevara-hero__inner {
+    height: 640px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .zevara-hero__panel--text {
+    order: 1;
+    padding: 72px 64px;
+    height: 100%;
+  }
+
+  .zevara-hero__panel--media {
+    order: 2;
+    height: 100%;
+    min-height: 640px;
+  }
+
+  .zevara-hero__btn {
+    height: 54px;
+    min-height: 54px;
+    padding: 0 28px;
+  }
+}
+
+/* Desktop 1200px+: exact Figma 640px left panel + 14px gap + flexible ~706px image panel */
+@media screen and (min-width: 1200px) {
+  .zevara-hero__inner {
+    grid-template-columns: 640px minmax(0, 1fr);
+  }
+}

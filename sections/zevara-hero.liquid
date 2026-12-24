@@ -1,0 +1,193 @@
+{%- liquid
+  assign hero_alt = section.settings.image_alt | default: section.settings.image.alt | default: section.settings.heading | strip_html | escape
+  assign primary_href = section.settings.primary_button_link | default: '/collections/new-in'
+  assign secondary_href = section.settings.secondary_button_link | default: '/collections/gifts'
+-%}
+
+<section
+  id="zevara-hero-{{ section.id }}"
+  class="zevara-hero color-{{ section.settings.color_scheme }}"
+  style="
+    --zevara-hero-panel-bg: {{ section.settings.panel_background }};
+    --zevara-hero-placeholder-bg: {{ section.settings.placeholder_background }};
+    --zevara-hero-btn-secondary-bg: {{ section.settings.secondary_button_background }};
+  "
+>
+  <div class="zevara-hero__inner">
+    <div class="zevara-hero__panel zevara-hero__panel--text">
+      <div class="zevara-hero__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zevara-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h1 class="zevara-hero__heading">{{ section.settings.heading }}</h1>
+        {%- endif -%}
+
+        {%- if section.settings.body_text != blank -%}
+          <p class="zevara-hero__body">{{ section.settings.body_text | escape | newline_to_br }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.primary_button_label != blank or section.settings.secondary_button_label != blank -%}
+          <div class="zevara-hero__actions">
+            {%- if section.settings.primary_button_label != blank -%}
+              <a
+                href="{{ primary_href }}"
+                class="zevara-hero__btn zevara-hero__btn--primary"
+              >
+                {{ section.settings.primary_button_label | escape }}
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.secondary_button_label != blank -%}
+              <a
+                href="{{ secondary_href }}"
+                class="zevara-hero__btn zevara-hero__btn--secondary"
+              >
+                {{ section.settings.secondary_button_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="zevara-hero__panel zevara-hero__panel--media">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 1500
+          | image_tag:
+            class: 'zevara-hero__image',
+            widths: '375, 550, 750, 990, 1100, 1440, 1500',
+            sizes: '(min-width: 1200px) 706px, (min-width: 990px) 50vw, calc(100vw - 40px)',
+            alt: hero_alt,
+            loading: 'eager',
+            fetchpriority: 'high'
+        }}
+      {%- else -%}
+        <div class="zevara-hero__placeholder" role="img" aria-label="{{ section.settings.placeholder_text | default: 'Replace with your image' | escape }}">
+          <span class="zevara-hero__placeholder-text">
+            {{ section.settings.placeholder_text | default: 'Replace with your image' | escape }}
+          </span>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Hero",
+  "tag": "div",
+  "class": "zevara-hero-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THE EVERYDAY COLLECTION"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Little luxuries you <em>never</em> take off.",
+      "info": "Use italics to highlight a word (for example, never)."
+    },
+    {
+      "type": "textarea",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "Waterproof gold and sterling silver from ₹1,499. Made to be layered, gifted and worn every single day."
+    },
+    {
+      "type": "header",
+      "content": "Primary button"
+    },
+    {
+      "type": "text",
+      "id": "primary_button_label",
+      "label": "Label",
+      "default": "Shop new in"
+    },
+    {
+      "type": "url",
+      "id": "primary_button_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary button"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "Label",
+      "default": "Gifts under ₹2,999"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "info": "Optional. Overrides the image's default alt text."
+    },
+    {
+      "type": "text",
+      "id": "placeholder_text",
+      "label": "Placeholder hint text",
+      "default": "Replace with your image"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "panel_background",
+      "label": "Text panel background",
+      "default": "#F3E3DC"
+    },
+    {
+      "type": "color",
+      "id": "placeholder_background",
+      "label": "Image placeholder background",
+      "default": "#DCBBAD"
+    },
+    {
+      "type": "color",
+      "id": "secondary_button_background",
+      "label": "Secondary button background",
+      "default": "#E7C3B5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Hero"
+    }
+  ]
+}
+{% endschema %}
