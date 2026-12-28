@@ -1,0 +1,84 @@
+{%- liquid
+  assign source_collection = product.collections.first | default: collections['new-in']
+  assign shown_count = 0
+-%}
+
+{%- if source_collection != blank and source_collection.products_count > 1 -%}
+  <section class="zevara-pdp-related color-{{ section.settings.color_scheme }}">
+    <div class="zevara-pdp-related__inner">
+      <h2 class="zevara-pdp-related__heading">{{ section.settings.heading | default: 'More to layer' | escape }}</h2>
+
+      <div class="zevara-pdp-related__grid" role="list">
+        {%- for item in source_collection.products -%}
+          {%- if item.id == product.id -%}{% continue %}{%- endif -%}
+          {%- if shown_count >= 4 -%}{% break %}{%- endif -%}
+          {%- assign shown_count = shown_count | plus: 1 -%}
+          {%- liquid
+            assign rel_alt = item.featured_media.alt | default: item.title | escape
+            assign rel_sale = false
+            if item.compare_at_price > item.price
+              assign rel_sale = true
+            endif
+          -%}
+          <article class="zevara-pdp-related__card" role="listitem">
+            <a href="{{ item.url }}" class="zevara-pdp-related__media">
+              {%- if item.featured_media != blank -%}
+                {{
+                  item.featured_media
+                  | image_url: width: 700
+                  | image_tag:
+                    class: 'zevara-pdp-related__image',
+                    widths: '336, 500, 700',
+                    sizes: '(min-width: 990px) 325px, calc(50vw - 27px)',
+                    width: 650,
+                    height: 812,
+                    alt: rel_alt,
+                    loading: 'lazy'
+                }}
+              {%- endif -%}
+              {%- if item.available == false -%}
+                <span class="zevara-pdp-related__badge zevara-pdp-related__badge--sold">Sold out</span>
+              {%- elsif rel_sale -%}
+                <span class="zevara-pdp-related__badge">Sale</span>
+              {%- endif -%}
+            </a>
+            <a href="{{ item.url }}" class="zevara-pdp-related__title">{{ item.title | escape }}</a>
+            <div class="zevara-pdp-related__price-row">
+              <span class="zevara-pdp-related__price">{{ item.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+              {%- if rel_sale -%}
+                <s class="zevara-pdp-related__compare">{{ item.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZEVARA Related Products",
+  "tag": "div",
+  "class": "zevara-pdp-related-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More to layer"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Related Products"
+    }
+  ]
+}
+{% endschema %}

@@ -17,7 +17,7 @@
         "body_text": "Waterproof gold and sterling silver from ₹1,499. Made to be layered, gifted and worn every single day.",
         "primary_button_label": "Shop new in",
         "primary_button_link": "shopify://collections/new-in",
-        "secondary_button_label": "Gifts under ₹999",
+        "secondary_button_label": "Gifts under ₹2,999",
         "secondary_button_link": "shopify://collections/gifts",
         "image": "shopify://shop_images/zevara-hero.webp",
         "image_alt": "",
@@ -28,37 +28,285 @@
         "secondary_button_background": "#e7c3b5"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "zevara_category_chips_jNEee6": {
+      "type": "zevara-category-chips",
+      "blocks": {
+        "category_chip_mc9CE3": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-huggies.webp",
+            "label": "Huggies",
+            "link": "shopify://collections/earrings",
+            "alt_text": "",
+            "placeholder_color": "#f0ded6"
+          }
+        },
+        "category_chip_jKTBjV": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-studs.webp",
+            "label": "Studs",
+            "link": "shopify://collections/earrings",
+            "alt_text": "",
+            "placeholder_color": "#ebd5cb"
+          }
+        },
+        "category_chip_aPmAEQ": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-necklaces.webp",
+            "label": "Necklaces",
+            "link": "shopify://collections/necklaces",
+            "alt_text": "",
+            "placeholder_color": "#e2c6b9"
+          }
+        },
+        "category_chip_JJFEKb": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-chains.webp",
+            "label": "Chains",
+            "link": "shopify://collections/necklaces",
+            "alt_text": "",
+            "placeholder_color": "#f3e3dc"
+          }
+        },
+        "category_chip_mxMEMQ": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-rings.webp",
+            "label": "Rings",
+            "link": "shopify://collections/rings",
+            "alt_text": "",
+            "placeholder_color": "#dcbbad"
+          }
+        },
+        "category_chip_Apy6XB": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-bracelets.webp",
+            "label": "Bracelets",
+            "link": "shopify://collections/bracelets",
+            "alt_text": "",
+            "placeholder_color": "#eedad1"
+          }
+        },
+        "category_chip_pnDEJU": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-charms.webp",
+            "label": "Charms",
+            "link": "shopify://collections/necklaces",
+            "alt_text": "",
+            "placeholder_color": "#e6cdc1"
+          }
+        },
+        "category_chip_HXndJy": {
+          "type": "category_chip",
+          "settings": {
+            "image": "shopify://shop_images/zevara-category-gift-sets.webp",
+            "label": "Gift sets",
+            "link": "shopify://collections/gifts",
+            "alt_text": "",
+            "placeholder_color": "#f2e1da"
+          }
+        }
+      },
+      "block_order": [
+        "category_chip_mc9CE3",
+        "category_chip_jKTBjV",
+        "category_chip_aPmAEQ",
+        "category_chip_JJFEKb",
+        "category_chip_mxMEMQ",
+        "category_chip_Apy6XB",
+        "category_chip_pnDEJU",
+        "category_chip_HXndJy"
+      ],
+      "name": "ZEVARA Category Chips",
       "settings": {
-        "collection": "all",
-        "products_to_show": 8,
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
+        "color_scheme": "",
+        "padding_top_desktop": 64,
+        "padding_top_mobile": 40
+      }
+    },
+    "zevara_bestsellers": {
+      "type": "zevara-bestsellers",
+      "settings": {
         "color_scheme": "scheme-1",
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 44,
-        "padding_bottom": 36
+        "heading": "Loved on repeat",
+        "subheading": "Our bestsellers, worn every day.",
+        "collection": "new-in",
+        "products_to_show": 8,
+        "show_swatches": true,
+        "show_quick_add": true,
+        "button_label": "Shop all bestsellers",
+        "button_link": "shopify://collections/new-in"
+      }
+    },
+    "zevara_shop_by_price": {
+      "type": "zevara-shop-by-price",
+      "blocks": {
+        "price_1999": {
+          "type": "price_card",
+          "settings": {
+            "image": "shopify://shop_images/zevara-under-1999.webp",
+            "title": "Under ₹1,999",
+            "link": "shopify://collections/new-in",
+            "button_label": "Shop now",
+            "placeholder_color": "#ebd5cb",
+            "alt_text": ""
+          }
+        },
+        "price_2999": {
+          "type": "price_card",
+          "settings": {
+            "image": "shopify://shop_images/zevara-under-2999.webp",
+            "title": "Under ₹2,999",
+            "link": "shopify://collections/new-in",
+            "button_label": "Shop now",
+            "placeholder_color": "#e2c6b9",
+            "alt_text": ""
+          }
+        },
+        "price_gifts": {
+          "type": "price_card",
+          "settings": {
+            "image": "shopify://shop_images/zevara-gift-sets.webp",
+            "title": "Gift sets",
+            "link": "shopify://collections/gifts",
+            "button_label": "Shop now",
+            "placeholder_color": "#dcbbad",
+            "alt_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "price_1999",
+        "price_2999",
+        "price_gifts"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "zevara_featured_product": {
+      "type": "zevara-featured-product",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "product": "paperclip-chain-necklace",
+        "eyebrow": "FEATURED",
+        "heading_override": "",
+        "description_override": "The chain everyone layers. Adjustable 16-18 in, a lobster clasp you can do up one-handed, and a finish that holds up in water.",
+        "button_label": "Add to bag"
+      }
+    },
+    "zevara_trust": {
+      "type": "zevara-trust",
+      "blocks": {
+        "trust_waterproof": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "droplet",
+            "title": "Waterproof",
+            "subtitle": "Shower, swim, sleep in it"
+          }
+        },
+        "trust_shipping": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "subtitle": "On all orders over ₹2,999"
+          }
+        },
+        "trust_returns": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "subtitle": "30 days, no questions asked"
+          }
+        },
+        "trust_warranty": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "shield",
+            "title": "2-year warranty",
+            "subtitle": "On every single piece"
+          }
+        }
+      },
+      "block_order": [
+        "trust_waterproof",
+        "trust_shipping",
+        "trust_returns",
+        "trust_warranty"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "zevara_reviews": {
+      "type": "zevara-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "I have not taken these huggies off since they arrived. Shower, gym, sleep — they still look brand new.",
+            "author": "Priya M.",
+            "badge": "Verified buyer"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Ordered the paperclip chain as a birthday gift and kept one for myself. The packaging felt genuinely special.",
+            "author": "Sofia R.",
+            "badge": "Verified buyer"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Finally gold jewellery that does not turn my skin green. Subtle, elevated and easy to layer every day.",
+            "author": "Amara K.",
+            "badge": "Verified buyer"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "In their words"
+      }
+    },
+    "zevara_newsletter": {
+      "type": "zevara-newsletter",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Join the list for 10% off and first dibs",
+        "email_label": "Email address",
+        "placeholder": "you@email.com",
+        "button_label": "Join",
+        "note": "No spam. Unsubscribe any time."
       }
     }
   },
   "order": [
     "zevara_hero",
-    "featured_collection"
+    "zevara_category_chips_jNEee6",
+    "zevara_bestsellers",
+    "zevara_shop_by_price",
+    "zevara_featured_product",
+    "zevara_trust",
+    "zevara_reviews",
+    "zevara_newsletter"
   ]
 }

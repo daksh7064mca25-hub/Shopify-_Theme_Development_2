@@ -1,0 +1,121 @@
+{%- liquid
+  assign form_id = 'zevara-newsletter-form-' | append: section.id
+  assign input_id = 'zevara-newsletter-email-' | append: section.id
+-%}
+
+<section
+  id="zevara-newsletter-{{ section.id }}"
+  class="zevara-newsletter color-{{ section.settings.color_scheme }}"
+>
+  <div class="zevara-newsletter__card">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="zevara-newsletter__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- form 'customer', id: form_id, class: 'zevara-newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+
+      {%- if section.settings.email_label != blank -%}
+        <label for="{{ input_id }}" class="zevara-newsletter__label">
+          {{ section.settings.email_label | escape }}
+        </label>
+      {%- endif -%}
+
+      <div class="zevara-newsletter__field">
+        <input
+          id="{{ input_id }}"
+          type="email"
+          name="contact[email]"
+          class="zevara-newsletter__input"
+          value="{{ form.email }}"
+          aria-required="true"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          {% if form.errors %}
+            autofocus
+            aria-invalid="true"
+            aria-describedby="{{ form_id }}-error"
+          {% elsif form.posted_successfully? %}
+            aria-describedby="{{ form_id }}-success"
+          {% endif %}
+          placeholder="{{ section.settings.placeholder | default: 'you@email.com' | escape }}"
+          required
+        >
+        <button type="submit" class="zevara-newsletter__submit" name="commit">
+          {{ section.settings.button_label | default: 'Join' | escape }}
+        </button>
+      </div>
+
+      {%- if form.errors -%}
+        <p class="zevara-newsletter__message zevara-newsletter__message--error" id="{{ form_id }}-error" role="alert">
+          {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+        </p>
+      {%- endif -%}
+
+      {%- if form.posted_successfully? -%}
+        <p class="zevara-newsletter__message zevara-newsletter__message--success" id="{{ form_id }}-success" tabindex="-1" autofocus role="status">
+          Thanks for joining the list. Check your inbox for your welcome note.
+        </p>
+      {%- endif -%}
+    {%- endform -%}
+
+    {%- if section.settings.note != blank -%}
+      <p class="zevara-newsletter__note">{{ section.settings.note | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Newsletter",
+  "tag": "div",
+  "class": "zevara-newsletter-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Join the list for 10% off and first dibs"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Email label",
+      "default": "Email address"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "you@email.com"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Join"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Privacy note",
+      "default": "No spam. Unsubscribe any time."
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Newsletter"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,291 @@
+{%- liquid
+  assign selected_collection = section.settings.collection
+  assign has_real_products = false
+  if selected_collection != blank and selected_collection.products_count > 0
+    assign has_real_products = true
+  endif
+  assign btn_href = section.settings.button_link | default: selected_collection.url | default: '/collections/new-in'
+-%}
+
+{%- if has_real_products and section.settings.show_quick_add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  id="zevara-bestsellers-{{ section.id }}"
+  class="zevara-bestsellers color-{{ section.settings.color_scheme }}"
+>
+  <div class="zevara-bestsellers__inner">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <header class="zevara-bestsellers__header">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="zevara-bestsellers__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="zevara-bestsellers__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="zevara-bestsellers__grid" role="list">
+      {%- if has_real_products -%}
+        {%- for product in selected_collection.products limit: section.settings.products_to_show -%}
+          {%- liquid
+            assign first_variant = product.selected_or_first_available_variant
+            assign is_sale = false
+            if product.compare_at_price > product.price
+              assign is_sale = true
+            endif
+            assign is_single_variant = false
+            if product.has_only_default_variant or product.variants.size == 1
+              assign is_single_variant = true
+            endif
+            assign product_img_alt = product.featured_media.alt | default: product.title | escape
+            assign product_form_id = 'zevara-quick-add-' | append: section.id | append: '-' | append: product.id
+            assign has_color_option = false
+            assign color_option_values = null
+            for option in product.options_with_values
+              assign option_name_down = option.name | downcase
+              if option_name_down == 'colour' or option_name_down == 'color' or option_name_down == 'metal' or option_name_down == 'finish'
+                assign has_color_option = true
+                assign color_option_values = option.values
+                break
+              endif
+            endfor
+          -%}
+          <article class="zevara-bestsellers__card" role="listitem">
+            <div class="zevara-bestsellers__media">
+              <a href="{{ product.url }}" class="zevara-bestsellers__media-link" aria-label="{{ product.title | escape }}">
+                {%- if product.featured_media != blank -%}
+                  {{
+                    product.featured_media
+                    | image_url: width: 900
+                    | image_tag:
+                      class: 'zevara-bestsellers__image',
+                      widths: '336, 500, 650, 900',
+                      sizes: '(min-width: 990px) 325px, (min-width: 750px) calc(25vw - 32px), calc(50vw - 27px)',
+                      width: 650,
+                      height: 812,
+                      alt: product_img_alt,
+                      loading: 'lazy'
+                  }}
+                {%- else -%}
+                  <span class="zevara-bestsellers__placeholder" aria-hidden="true"></span>
+                {%- endif -%}
+              </a>
+
+              {%- if is_sale -%}
+                <span class="zevara-bestsellers__badge">Sale</span>
+              {%- endif -%}
+
+              {%- if section.settings.show_quick_add -%}
+                {%- if product.available == false -%}
+                  <button
+                    type="button"
+                    class="zevara-bestsellers__quick-add zevara-bestsellers__quick-add--sold-out"
+                    disabled
+                    aria-label="{{ product.title | escape }} - Sold out"
+                    title="Sold out"
+                  >
+                    <span class="zevara-bestsellers__quick-add-icon" aria-hidden="true">+</span>
+                  </button>
+                {%- elsif is_single_variant -%}
+                  <product-form data-section-id="{{ section.id }}">
+                    {%- form 'product', product, id: product_form_id, class: 'zevara-bestsellers__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                      <input type="hidden" name="id" value="{{ first_variant.id }}">
+                      <button
+                        type="submit"
+                        name="add"
+                        class="zevara-bestsellers__quick-add"
+                        aria-label="Quick add {{ product.title | escape }}"
+                      >
+                        <svg class="zevara-bestsellers__plus" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+                          <path d="M9 3.75V14.25M3.75 9H14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </button>
+                    {%- endform -%}
+                  </product-form>
+                {%- else -%}
+                  <a
+                    href="{{ product.url }}"
+                    class="zevara-bestsellers__quick-add"
+                    aria-label="Choose options for {{ product.title | escape }}"
+                  >
+                    <svg class="zevara-bestsellers__plus" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M9 3.75V14.25M3.75 9H14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </a>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+
+            {%- if section.settings.show_swatches -%}
+              {%- if has_color_option and color_option_values.size > 0 -%}
+                <div class="zevara-bestsellers__swatches" aria-hidden="true">
+                  {%- for val in color_option_values limit: 3 -%}
+                    {%- liquid
+                      assign val_down = val | downcase
+                      assign dot_class = 'zevara-bestsellers__swatch--gold'
+                      if val_down contains 'silver' or val_down contains 'white' or val_down contains 'rhodium' or val_down contains 'steel'
+                        assign dot_class = 'zevara-bestsellers__swatch--silver'
+                      elsif val_down contains 'rose' or val_down contains 'pink' or val_down contains 'blush'
+                        assign dot_class = 'zevara-bestsellers__swatch--rose'
+                      endif
+                    -%}
+                    <span class="zevara-bestsellers__swatch {{ dot_class }}{% if forloop.first %} is-selected{% endif %}" title="{{ val | escape }}"></span>
+                  {%- endfor -%}
+                </div>
+              {%- else -%}
+                <div class="zevara-bestsellers__swatches" aria-hidden="true">
+                  <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--gold is-selected"></span>
+                  <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--silver"></span>
+                  <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--rose"></span>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+            <a href="{{ product.url }}" class="zevara-bestsellers__title">{{ product.title | escape }}</a>
+
+            <div class="zevara-bestsellers__price-row">
+              <span class="zevara-bestsellers__price">{{ product.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+              {%- if is_sale -%}
+                <s class="zevara-bestsellers__compare-price">{{ product.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</s>
+              {%- endif -%}
+              {%- if product.available == false -%}
+                <span class="zevara-bestsellers__sold-out-text">Sold out</span>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        {%- liquid
+          assign demo_titles = 'Sol Huggie Hoops|Paperclip Chain Necklace|Pearl Drop Charm|Dome Signet Ring|Mini Star Studs|Herringbone Bracelet|Initial Disc Pendant|Twist Ear Cuff' | split: '|'
+          assign demo_prices = '₹2,499|₹3,499|₹2,299|₹3,199|₹1,499|₹2,999|₹3,999|₹1,799' | split: '|'
+          assign demo_compare = '₹2,999|||||||' | split: '|'
+          assign demo_bgs = '#F3E3DC|#DCBBAD|#EEDAD1|#E6CDC1|#F2E1DA|#F0DED6|#EBD5CB|#E2C6B9' | split: '|'
+        -%}
+        {%- for i in (0..7) -%}
+          <article class="zevara-bestsellers__card" role="listitem">
+            <div class="zevara-bestsellers__media" style="background-color: {{ demo_bgs[i] }};">
+              <span class="zevara-bestsellers__placeholder" aria-hidden="true"></span>
+              {%- if demo_compare[i] != blank -%}
+                <span class="zevara-bestsellers__badge">Sale</span>
+              {%- endif -%}
+              {%- if section.settings.show_quick_add -%}
+                <button
+                  type="button"
+                  class="zevara-bestsellers__quick-add zevara-bestsellers__quick-add--demo"
+                  disabled
+                  aria-disabled="true"
+                  aria-label="Add products to collection to enable quick add for {{ demo_titles[i] }}"
+                >
+                  <svg class="zevara-bestsellers__plus" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M9 3.75V14.25M3.75 9H14.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              {%- endif -%}
+            </div>
+
+            {%- if section.settings.show_swatches -%}
+              <div class="zevara-bestsellers__swatches" aria-hidden="true">
+                <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--gold is-selected"></span>
+                <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--silver"></span>
+                <span class="zevara-bestsellers__swatch zevara-bestsellers__swatch--rose"></span>
+              </div>
+            {%- endif -%}
+
+            <span class="zevara-bestsellers__title">{{ demo_titles[i] }}</span>
+
+            <div class="zevara-bestsellers__price-row">
+              <span class="zevara-bestsellers__price">{{ demo_prices[i] }}</span>
+              {%- if demo_compare[i] != blank -%}
+                <s class="zevara-bestsellers__compare-price">{{ demo_compare[i] }}</s>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="zevara-bestsellers__footer">
+        <a href="{{ btn_href }}" class="zevara-bestsellers__button">
+          {{ section.settings.button_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Bestsellers",
+  "tag": "div",
+  "class": "zevara-bestsellers-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved on repeat"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Our bestsellers, worn every day."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "label": "Products to show",
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Show colour swatches",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop all bestsellers"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Bestsellers"
+    }
+  ]
+}
+{% endschema %}

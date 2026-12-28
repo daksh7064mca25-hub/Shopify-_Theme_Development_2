@@ -1,0 +1,104 @@
+{%- liquid
+  assign current_handle = collection.handle | default: 'all'
+  assign banner_desc = collection.description | strip_html | strip
+  if banner_desc == blank and section.settings.default_description != blank
+    assign banner_desc = section.settings.default_description
+  endif
+  assign pill_labels = 'All|Earrings|Necklaces|Rings|Bracelets|Gift sets' | split: '|'
+  assign pill_handles = 'new-in|earrings|necklaces|rings|bracelets|gifts' | split: '|'
+-%}
+
+<section
+  id="zevara-col-banner-{{ section.id }}"
+  class="zevara-col-banner color-{{ section.settings.color_scheme }}"
+>
+  <div class="zevara-col-banner__inner">
+    <div class="zevara-col-banner__head">
+      <div class="zevara-col-banner__text">
+        <h1 class="zevara-col-banner__title">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_collection_description and banner_desc != blank -%}
+          <p class="zevara-col-banner__description">{{ banner_desc | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_collection_image and collection.image != blank -%}
+        {%- assign col_img_alt = collection.image.alt | default: collection.title | escape -%}
+        <div class="zevara-col-banner__media">
+          {{
+            collection.image
+            | image_url: width: 900
+            | image_tag:
+              class: 'zevara-col-banner__image',
+              widths: '350, 550, 750, 900',
+              sizes: '(min-width: 990px) 420px, calc(100vw - 40px)',
+              width: 420,
+              height: 280,
+              alt: col_img_alt,
+              loading: 'eager'
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_category_pills -%}
+      <nav class="zevara-col-banner__pills" aria-label="Collection categories">
+        {%- for label in pill_labels -%}
+          {%- assign target_handle = pill_handles[forloop.index0] -%}
+          {%- assign is_active = false -%}
+          {%- if current_handle == target_handle -%}
+            {%- assign is_active = true -%}
+          {%- elsif target_handle == 'new-in' and current_handle == 'all' -%}
+            {%- assign is_active = true -%}
+          {%- endif -%}
+          <a
+            href="{{ routes.collections_url }}/{{ target_handle }}"
+            class="zevara-col-banner__pill{% if is_active %} is-active{% endif %}"
+            {% if is_active %}aria-current="page"{% endif %}
+          >
+            {{ label }}
+          </a>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Collection Banner",
+  "tag": "div",
+  "class": "zevara-col-banner-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "default_description",
+      "label": "Fallback description",
+      "default": "The pieces people never take off. Waterproof, hypoallergenic, made for every day."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "label": "Show collection image",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category_pills",
+      "label": "Show category pills",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

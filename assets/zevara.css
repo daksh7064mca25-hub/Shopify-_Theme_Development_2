@@ -560,3 +560,1399 @@ shopify-account.header__icon {
     grid-template-columns: 640px minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   ZEVARA Category Chips (Desktop: 222px / Mobile: 154px)
+   ========================================================================== */
+.zevara-chips {
+  background-color: rgb(var(--color-background));
+  padding-top: var(--zevara-chips-pt-mobile, 40px);
+  padding-bottom: 0;
+  padding-left: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+
+.zevara-chips__track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.zevara-chips__track::-webkit-scrollbar {
+  display: none;
+}
+
+.zevara-chips__item {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 114px;
+  scroll-snap-align: start;
+}
+
+.zevara-chips__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: var(--zevara-brown, #3A2420);
+  border-radius: 8px;
+}
+
+.zevara-chips__link:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+.zevara-chips__circle {
+  display: block;
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.zevara-chips__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.28s ease;
+}
+
+.zevara-chips__link:hover .zevara-chips__image {
+  transform: scale(1.05);
+}
+
+.zevara-chips__label {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--zevara-brown, #3A2420);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-chips__image {
+    transition: none;
+  }
+
+  .zevara-chips__link:hover .zevara-chips__image {
+    transform: none;
+  }
+}
+
+/* Desktop / tablet: centre full row with equal space left/right when all chips fit, 128x158 chips, gap 36px */
+@media screen and (min-width: 990px) {
+  .zevara-chips {
+    padding-top: var(--zevara-chips-pt-desktop, 64px);
+    padding-bottom: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .zevara-chips__track {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    justify-content: flex-start;
+    gap: 36px;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: auto;
+    scroll-snap-type: none;
+  }
+
+  .zevara-chips__item {
+    flex: 0 0 128px;
+    width: 128px;
+    height: 158px;
+  }
+
+  .zevara-chips__circle {
+    width: 128px;
+    height: 128px;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Bestsellers (Desktop 1440: 4x2 grid, Mobile 390: 2x3 grid)
+   ========================================================================== */
+.zevara-bestsellers {
+  background-color: rgb(var(--color-background));
+  padding: 64px 20px 0;
+  overflow-x: hidden;
+}
+
+.zevara-bestsellers__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.zevara-bestsellers__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.zevara-bestsellers__heading {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 37px;
+  letter-spacing: -0.17px;
+  color: var(--zevara-brown, #3A2420);
+  text-align: center;
+  margin: 0;
+}
+
+.zevara-bestsellers__subheading {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #5A3F37;
+  text-align: center;
+  margin: 0;
+}
+
+.zevara-bestsellers__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 24px;
+}
+
+.zevara-bestsellers__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* Mobile: show first 6 products without duplicating DOM nodes */
+.zevara-bestsellers__card:nth-child(n + 7) {
+  display: none;
+}
+
+.zevara-bestsellers__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #F3E3DC;
+}
+
+.zevara-bestsellers__media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zevara-bestsellers__media-link:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: -2px;
+  border-radius: 20px;
+}
+
+.zevara-bestsellers__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.zevara-bestsellers__card:hover .zevara-bestsellers__image {
+  transform: scale(1.04);
+}
+
+.zevara-bestsellers__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zevara-bestsellers__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background-color: var(--zevara-ivory, #FBF5F2);
+  color: var(--zevara-brown, #3A2420);
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+
+.zevara-bestsellers__form {
+  margin: 0;
+  padding: 0;
+}
+
+.zevara-bestsellers__quick-add {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--zevara-ivory, #FBF5F2);
+  color: var(--zevara-brown, #3A2420);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.zevara-bestsellers__quick-add:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.zevara-bestsellers__quick-add:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+.zevara-bestsellers__quick-add:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.zevara-bestsellers__plus {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.zevara-bestsellers__swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px;
+}
+
+.zevara-bestsellers__swatch {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.zevara-bestsellers__swatch--gold {
+  background-color: #D8B66A;
+}
+
+.zevara-bestsellers__swatch--silver {
+  background-color: #C9CCD1;
+}
+
+.zevara-bestsellers__swatch--rose {
+  background-color: #DDB3A0;
+}
+
+.zevara-bestsellers__swatch.is-selected {
+  border: 1px solid var(--zevara-brown, #3A2420);
+}
+
+.zevara-bestsellers__title {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  text-align: left;
+  text-decoration: none;
+  margin: 0;
+}
+
+a.zevara-bestsellers__title:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.zevara-bestsellers__title:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.zevara-bestsellers__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.zevara-bestsellers__price {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #5A3F37;
+}
+
+.zevara-bestsellers__compare-price {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #76594F;
+  text-decoration: line-through;
+}
+
+.zevara-bestsellers__sold-out-text {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  color: #76594F;
+}
+
+.zevara-bestsellers__footer {
+  display: flex;
+  justify-content: center;
+}
+
+.zevara-bestsellers__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 168px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background-color: transparent;
+  border: 1px solid var(--zevara-brown, #3A2420);
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.zevara-bestsellers__button:hover {
+  background-color: var(--zevara-brown, #3A2420);
+  color: var(--zevara-ivory, #FBF5F2);
+}
+
+.zevara-bestsellers__button:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-bestsellers__image,
+  .zevara-bestsellers__quick-add,
+  .zevara-bestsellers__button {
+    transition: none;
+  }
+
+  .zevara-bestsellers__card:hover .zevara-bestsellers__image,
+  .zevara-bestsellers__quick-add:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Desktop 1440px: 112px top, 40px sides, 0 bottom, 4 columns x 2 rows, col gap 20, row gap 32 */
+@media screen and (min-width: 990px) {
+  .zevara-bestsellers {
+    padding: 112px 40px 0;
+  }
+
+  .zevara-bestsellers__heading {
+    font-size: 52px;
+    line-height: 55px;
+    letter-spacing: -0.52px;
+  }
+
+  .zevara-bestsellers__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 32px;
+  }
+
+  .zevara-bestsellers__card:nth-child(n + 7) {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Shop by Price (Desktop 1440: 3 equal cards 444x390, Mobile 390: stacked 350x220)
+   ========================================================================== */
+.zevara-price {
+  background-color: rgb(var(--color-background));
+  padding: 64px 20px 0;
+  overflow-x: hidden;
+}
+
+.zevara-price__grid {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.zevara-price__item {
+  min-width: 0;
+}
+
+.zevara-price__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-price__card:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+.zevara-price__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.zevara-price__card:hover .zevara-price__image {
+  transform: scale(1.04);
+}
+
+.zevara-price__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zevara-price__label-box {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 16px 20px;
+  border-radius: 18px;
+  background-color: var(--zevara-ivory, #FBF5F2);
+}
+
+.zevara-price__title {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-price__cta {
+  margin-top: 8px;
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-price__image {
+    transition: none;
+  }
+
+  .zevara-price__card:hover .zevara-price__image {
+    transform: none;
+  }
+}
+
+/* Desktop 1440px: 112px top, 40px sides, 0 bottom, 3 equal cards ~444x390, gap 14px */
+@media screen and (min-width: 990px) {
+  .zevara-price {
+    padding: 112px 40px 0;
+  }
+
+  .zevara-price__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .zevara-price__card {
+    height: 390px;
+    border-radius: 24px;
+  }
+
+  .zevara-price__label-box {
+    left: 16px;
+    bottom: 16px;
+  }
+
+  .zevara-price__title {
+    font-size: 36px;
+    line-height: 40px;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Featured Product (Desktop 1440: 648x648 split row, Mobile 390: stacked)
+   ========================================================================== */
+.zevara-featured {
+  background-color: var(--zevara-ivory, #FBF5F2);
+  padding: 64px 20px 0;
+  overflow-x: hidden;
+}
+
+.zevara-featured__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.zevara-featured__media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #F0DED6;
+}
+
+.zevara-featured__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.zevara-featured__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #F0DED6;
+}
+
+.zevara-featured__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+  min-width: 0;
+}
+
+.zevara-featured__eyebrow {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  color: #76594F;
+  margin: 0;
+}
+
+.zevara-featured__heading {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 37px;
+  letter-spacing: -0.17px;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+}
+
+.zevara-featured__heading-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.zevara-featured__heading-link:hover {
+  opacity: 0.8;
+}
+
+.zevara-featured__heading-link:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+.zevara-featured__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.zevara-featured__price {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-featured__compare-price {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 27px;
+  letter-spacing: 0;
+  color: #76594F;
+  text-decoration: line-through;
+}
+
+.zevara-featured__body {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #5A3F37;
+  margin: 0;
+  max-width: 100%;
+}
+
+.zevara-featured__option {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zevara-featured__option-label {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+}
+
+.zevara-featured__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zevara-featured__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2C6B9;
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.zevara-featured__pill.is-selected {
+  border: 1.5px solid var(--zevara-brown, #3A2420);
+}
+
+.zevara-featured__pill:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+.zevara-featured__form-wrap,
+.zevara-featured__form {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.zevara-featured__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background-color: #E7C3B5;
+  color: var(--zevara-brown, #3A2420);
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.zevara-featured__submit:hover:not(:disabled) {
+  background-color: #DDB3A0;
+}
+
+.zevara-featured__submit:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+.zevara-featured__submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-featured__pill,
+  .zevara-featured__submit {
+    transition: none;
+  }
+}
+
+/* Desktop 1440px: 112px top, 40px sides, 0 bottom, split row gap 64px, two equal columns max 648px */
+@media screen and (min-width: 990px) {
+  .zevara-featured {
+    padding: 112px 40px 0;
+  }
+
+  .zevara-featured__inner {
+    grid-template-columns: minmax(0, 648px) minmax(0, 648px);
+    justify-content: space-between;
+    gap: 64px;
+  }
+
+  .zevara-featured__heading {
+    font-size: 52px;
+    line-height: 55px;
+    letter-spacing: -0.52px;
+  }
+
+  .zevara-featured__price,
+  .zevara-featured__compare-price {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .zevara-featured__body {
+    max-width: 460px;
+  }
+
+  .zevara-featured__submit {
+    width: 420px;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Trust Bar (Desktop: 96px top, 4 row gap 30; Mobile: 56px top, stacked gap 18)
+   ========================================================================== */
+.zevara-trust {
+  background-color: rgb(var(--color-background));
+  padding: 56px 20px 0;
+  overflow-x: hidden;
+}
+
+.zevara-trust__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.zevara-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.zevara-trust__icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background-color: #F3E3DC;
+  color: var(--zevara-brown, #3A2420);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.zevara-trust__icon-circle svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.zevara-trust__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.zevara-trust__title {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+}
+
+.zevara-trust__subtitle {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #5A3F37;
+  margin: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .zevara-trust {
+    padding: 96px 40px 0;
+  }
+
+  .zevara-trust__inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .zevara-trust__item {
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Reviews (Desktop: 112px top, 3 cards; Mobile: 64px top, stacked)
+   ========================================================================== */
+.zevara-reviews {
+  background-color: rgb(var(--color-background));
+  padding: 64px 20px 0;
+  overflow-x: hidden;
+}
+
+.zevara-reviews__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.zevara-reviews__heading {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 34px;
+  line-height: 37px;
+  letter-spacing: -0.17px;
+  color: var(--zevara-brown, #3A2420);
+  text-align: center;
+  margin: 0;
+}
+
+.zevara-reviews__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.zevara-reviews__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: 20px;
+  background-color: #F3E3DC;
+  min-width: 0;
+}
+
+.zevara-reviews__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-reviews__stars svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.zevara-reviews__quote {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 30px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+}
+
+.zevara-reviews__author {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #76594F;
+  margin: 0;
+  margin-top: auto;
+}
+
+@media screen and (min-width: 990px) {
+  .zevara-reviews {
+    padding: 112px 40px 0;
+  }
+
+  .zevara-reviews__heading {
+    font-size: 52px;
+    line-height: 55px;
+    letter-spacing: -0.52px;
+  }
+
+  .zevara-reviews__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Newsletter (Desktop: 112px/40px, card 72px/48px radius 28; Mobile: 64px/20px)
+   ========================================================================== */
+.zevara-newsletter {
+  background-color: rgb(var(--color-background));
+  padding: 64px 20px;
+  overflow-x: hidden;
+}
+
+.zevara-newsletter__card {
+  max-width: 1360px;
+  margin: 0 auto;
+  border-radius: 28px;
+  background-color: var(--zevara-brown, #3A2420);
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.zevara-newsletter__heading {
+  font-family: var(--font-heading-family);
+  font-weight: 300;
+  font-size: 28px;
+  line-height: 31px;
+  letter-spacing: -0.02em;
+  color: var(--zevara-ivory, #FBF5F2);
+  max-width: 640px;
+  margin: 0;
+}
+
+.zevara-newsletter__form {
+  width: 100%;
+  max-width: 302px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zevara-newsletter__label {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-ivory, #FBF5F2);
+  text-align: left;
+  margin: 0;
+}
+
+.zevara-newsletter__field {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-radius: 999px;
+  background-color: var(--zevara-ivory, #FBF5F2);
+  padding: 5px 5px 5px 20px;
+  gap: 8px;
+}
+
+.zevara-newsletter__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--zevara-brown, #3A2420);
+  outline: none;
+  box-shadow: none;
+}
+
+.zevara-newsletter__input::placeholder {
+  color: #76594F;
+  opacity: 1;
+}
+
+.zevara-newsletter__field:focus-within {
+  outline: 2px solid #E7C3B5;
+  outline-offset: 2px;
+}
+
+.zevara-newsletter__submit {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: #E7C3B5;
+  color: var(--zevara-brown, #3A2420);
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.zevara-newsletter__submit:hover {
+  background-color: #DDB3A0;
+}
+
+.zevara-newsletter__submit:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+.zevara-newsletter__message {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+.zevara-newsletter__message--error {
+  color: #F3C4BC;
+}
+
+.zevara-newsletter__message--success {
+  color: var(--zevara-ivory, #FBF5F2);
+}
+
+.zevara-newsletter__note {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #E2C6B9;
+  text-align: center;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-newsletter__submit {
+    transition: none;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .zevara-newsletter {
+    padding: 112px 40px;
+  }
+
+  .zevara-newsletter__card {
+    padding: 72px 48px;
+  }
+
+  .zevara-newsletter__heading {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .zevara-newsletter__form {
+    max-width: 460px;
+  }
+}
+
+/* ==========================================================================
+   ZEVARA Footer (Desktop: #F3E3DC 64/40/28, 4 cols; Mobile: 48/20/24)
+   ========================================================================== */
+.zevara-footer {
+  background-color: #F3E3DC;
+  color: var(--zevara-brown, #3A2420);
+  padding: 48px 20px 24px;
+  overflow-x: hidden;
+}
+
+.zevara-footer__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.zevara-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 28px;
+}
+
+.zevara-footer__brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.zevara-footer__col--about {
+  grid-column: 1 / -1;
+}
+
+.zevara-footer__wordmark {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0.56px;
+  text-transform: lowercase;
+  color: var(--zevara-brown, #3A2420);
+  text-decoration: none;
+}
+
+.zevara-footer__wordmark:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 3px;
+}
+
+.zevara-footer__tagline {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 24px;
+  color: #5A3F37;
+  margin: 0;
+}
+
+.zevara-footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.zevara-footer__social {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid #E2C6B9;
+  color: var(--zevara-brown, #3A2420);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.zevara-footer__social:hover {
+  background-color: var(--zevara-ivory, #FBF5F2);
+  border-color: var(--zevara-brown, #3A2420);
+}
+
+.zevara-footer__social:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+.zevara-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zevara-footer__col-heading {
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: var(--zevara-brown, #3A2420);
+  margin: 0;
+}
+
+.zevara-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zevara-footer__link {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--zevara-brown, #3A2420);
+  text-decoration: none;
+}
+
+.zevara-footer__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zevara-footer__link:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+.zevara-footer__bottom {
+  border-top: 1px solid #E2C6B9;
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.zevara-footer__copyright,
+.zevara-footer__policies,
+.zevara-footer__policy-link,
+.zevara-footer__policy-text {
+  font-family: var(--font-body-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  color: #5A3F37;
+  margin: 0;
+}
+
+.zevara-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.zevara-footer__policy-link {
+  text-decoration: none;
+}
+
+.zevara-footer__policy-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zevara-footer__policy-link:focus-visible {
+  outline: 2px solid var(--zevara-brown, #3A2420);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zevara-footer__social {
+    transition: none;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .zevara-footer {
+    padding: 64px 40px 28px;
+  }
+
+  .zevara-footer__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+
+  .zevara-footer__brand,
+  .zevara-footer__col--about {
+    grid-column: auto;
+  }
+
+  .zevara-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

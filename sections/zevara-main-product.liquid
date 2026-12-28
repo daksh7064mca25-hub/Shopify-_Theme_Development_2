@@ -1,0 +1,790 @@
+{{ 'zevara-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'zevara-pdp-form-' | append: section.id
+  assign primary_collection = product.collections.first
+  assign eyebrow_text = section.settings.eyebrow_override
+  if eyebrow_text == blank
+    if primary_collection != blank
+      assign eyebrow_text = primary_collection.title
+    elsif product.type != blank
+      assign eyebrow_text = product.type
+    else
+      assign eyebrow_text = 'ZEVARA'
+    endif
+  endif
+
+  assign is_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign is_sale = true
+  endif
+
+  assign price_formatted = current_variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹'
+  assign compare_formatted = current_variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹'
+  assign media_count = product.media.size
+  assign rating_value = product.metafields.reviews.rating.value.rating | default: nil
+  assign rating_count = product.metafields.reviews.rating_count.value | default: nil
+  assign pairs_products = section.settings.pairs_well_products
+-%}
+
+<section
+  id="zevara-pdp-{{ section.id }}"
+  class="zevara-pdp color-{{ section.settings.color_scheme }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="zevara-pdp__inner">
+    <nav class="zevara-pdp__breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}" class="zevara-pdp__crumb">Home</a>
+      <span aria-hidden="true">/</span>
+      {%- if primary_collection != blank -%}
+        <a href="{{ primary_collection.url }}" class="zevara-pdp__crumb">{{ primary_collection.title | escape }}</a>
+        <span aria-hidden="true">/</span>
+      {%- endif -%}
+      <span class="zevara-pdp__crumb zevara-pdp__crumb--current" aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+
+    <div class="zevara-pdp__grid">
+      {%- comment -%} Gallery {%- endcomment -%}
+      <div class="zevara-pdp__gallery{% if media_count <= 1 %} zevara-pdp__gallery--single{% endif %}">
+        {%- if media_count > 1 -%}
+          <div class="zevara-pdp__thumbs" role="tablist" aria-label="Product images">
+            {%- for media in product.media -%}
+              {%- assign thumb_alt = media.alt | default: product.title | escape -%}
+              <button
+                type="button"
+                class="zevara-pdp__thumb{% if forloop.first %} is-active{% endif %}"
+                role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="View image {{ forloop.index }} of {{ media_count }}"
+                data-pdp-thumb="{{ forloop.index0 }}"
+                data-media-id="{{ media.id }}"
+              >
+                {{
+                  media.preview_image
+                  | image_url: width: 200
+                  | image_tag:
+                    class: 'zevara-pdp__thumb-img',
+                    width: 76,
+                    height: 95,
+                    alt: thumb_alt,
+                    loading: 'lazy'
+                }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        <div class="zevara-pdp__stage">
+          {%- if media_count > 0 -%}
+            {%- for media in product.media -%}
+              {%- assign main_alt = media.alt | default: product.title | escape -%}
+              <div
+                class="zevara-pdp__slide{% if forloop.first %} is-active{% endif %}"
+                data-pdp-slide="{{ forloop.index0 }}"
+                data-media-id="{{ media.id }}"
+              >
+                {%- if forloop.first -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      class: 'zevara-pdp__main-img',
+                      widths: '350, 600, 900, 1200',
+                      sizes: '(min-width: 990px) 620px, calc(100vw - 40px)',
+                      width: 900,
+                      height: 1125,
+                      alt: main_alt,
+                      loading: 'eager',
+                      fetchpriority: 'high'
+                  }}
+                {%- else -%}
+                  {{
+                    media.preview_image
+                    | image_url: width: 1200
+                    | image_tag:
+                      class: 'zevara-pdp__main-img',
+                      widths: '350, 600, 900, 1200',
+                      sizes: '(min-width: 990px) 620px, calc(100vw - 40px)',
+                      width: 900,
+                      height: 1125,
+                      alt: main_alt,
+                      loading: 'lazy'
+                  }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="zevara-pdp__placeholder" role="img" aria-label="{{ product.title | escape }}"></div>
+          {%- endif -%}
+
+          <span
+            class="zevara-pdp__badge zevara-pdp__badge--sold-out"
+            data-pdp-badge-soldout
+            {% if current_variant.available %}hidden{% endif %}
+          >Sold out</span>
+          <span
+            class="zevara-pdp__badge zevara-pdp__badge--sale"
+            data-pdp-badge-sale
+            {% unless current_variant.available and is_sale %}hidden{% endunless %}
+          >Sale</span>
+
+          {%- if media_count > 1 -%}
+            <button type="button" class="zevara-pdp__arrow zevara-pdp__arrow--prev" aria-label="Previous image" data-pdp-prev>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="11 4 6 9 11 14"/>
+              </svg>
+            </button>
+            <button type="button" class="zevara-pdp__arrow zevara-pdp__arrow--next" aria-label="Next image" data-pdp-next>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="7 4 12 9 7 14"/>
+              </svg>
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Details {%- endcomment -%}
+      <div class="zevara-pdp__details">
+        <div class="zevara-pdp__details-sticky">
+          <p class="zevara-pdp__eyebrow">{{ eyebrow_text | escape }}</p>
+          <h1 class="zevara-pdp__title">{{ product.title | escape }}</h1>
+
+          <div class="zevara-pdp__price-rating" aria-live="polite">
+            <div class="zevara-pdp__price-row">
+              <span class="zevara-pdp__price" data-pdp-price>{{ price_formatted }}</span>
+              <s
+                class="zevara-pdp__compare"
+                data-pdp-compare
+                {% unless is_sale %}hidden{% endunless %}
+              >
+                {%- if is_sale -%}{{ compare_formatted }}{%- endif -%}
+              </s>
+            </div>
+
+            {%- if rating_value != blank -%}
+              <div class="zevara-pdp__rating" aria-label="Rated {{ rating_value }} out of 5">
+                <span class="zevara-pdp__rating-stars" aria-hidden="true">★</span>
+                <span class="zevara-pdp__rating-val">{{ rating_value }}</span>
+                {%- if rating_count != blank -%}
+                  <span class="zevara-pdp__rating-count">({{ rating_count }})</span>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.instalment_note != blank -%}
+            <p class="zevara-pdp__instalment">{{ section.settings.instalment_note | escape }}</p>
+          {%- endif -%}
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="zevara-pdp__variants" data-pdp-variants>
+              {%- for option in product.options_with_values -%}
+                {%- liquid
+                  assign opt_down = option.name | downcase
+                  assign is_swatch_opt = false
+                  if opt_down contains 'colour' or opt_down contains 'color' or opt_down contains 'metal' or opt_down contains 'finish'
+                    assign is_swatch_opt = true
+                  endif
+                  assign is_size_opt = false
+                  if opt_down contains 'size' or opt_down contains 'length'
+                    assign is_size_opt = true
+                  endif
+                -%}
+                <fieldset class="zevara-pdp__option-group" data-option-index="{{ forloop.index0 }}">
+                  <div class="zevara-pdp__option-head">
+                    <legend class="zevara-pdp__option-label">
+                      <span>{{ option.name | escape }}:</span>
+                      <span class="zevara-pdp__option-selected" data-selected-label="{{ forloop.index0 }}">
+                        {{ option.selected_value | escape }}
+                      </span>
+                    </legend>
+                    {%- if is_size_opt and section.settings.show_size_guide -%}
+                      <button type="button" class="zevara-pdp__size-guide-trigger" data-pdp-size-guide-open>
+                        Size guide
+                      </button>
+                    {%- endif -%}
+                  </div>
+                  <div class="zevara-pdp__pills">
+                    {%- for value in option.values -%}
+                      {%- liquid
+                        assign val_down = value | downcase
+                        assign dot_class = 'zevara-pdp__swatch--gold'
+                        if val_down contains 'silver' or val_down contains 'white' or val_down contains 'rhodium' or val_down contains 'steel'
+                          assign dot_class = 'zevara-pdp__swatch--silver'
+                        elsif val_down contains 'rose' or val_down contains 'pink' or val_down contains 'blush'
+                          assign dot_class = 'zevara-pdp__swatch--rose'
+                        endif
+                        assign is_active = false
+                        if option.selected_value == value
+                          assign is_active = true
+                        endif
+                      -%}
+                      <button
+                        type="button"
+                        class="zevara-pdp__pill{% if is_active %} is-selected{% endif %}"
+                        aria-pressed="{% if is_active %}true{% else %}false{% endif %}"
+                        data-option-position="{{ option.position }}"
+                        data-option-value="{{ value | escape }}"
+                      >
+                        {%- if is_swatch_opt -%}
+                          <span class="zevara-pdp__swatch {{ dot_class }}" aria-hidden="true"></span>
+                        {%- endif -%}
+                        <span>{{ value | escape }}</span>
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <product-form class="zevara-pdp__form-wrap" data-section-id="{{ section.id }}">
+            {%- form 'product', product, id: product_form_id, class: 'zevara-pdp__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="id" value="{{ current_variant.id }}" data-pdp-variant-id>
+
+              <div class="zevara-pdp__error" role="alert" data-pdp-error hidden></div>
+
+              <div class="zevara-pdp__qty-row">
+                <span class="zevara-pdp__qty-label">Quantity</span>
+                <div class="zevara-pdp__qty-pill">
+                  <button type="button" class="zevara-pdp__qty-btn" aria-label="Decrease quantity" data-pdp-qty-minus>−</button>
+                  <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    aria-label="Quantity"
+                    class="zevara-pdp__qty-input"
+                    data-pdp-qty-input
+                  >
+                  <button type="button" class="zevara-pdp__qty-btn" aria-label="Increase quantity" data-pdp-qty-plus>+</button>
+                </div>
+              </div>
+
+              {%- if section.settings.show_gift_wrap or section.settings.show_engraving or section.settings.show_gift_note -%}
+                <div class="zevara-pdp__gifts">
+                  {%- if section.settings.show_gift_wrap -%}
+                    <label class="zevara-pdp__gift-check">
+                      <input type="checkbox" name="properties[Gift wrap]" value="Yes">
+                      <span>Add complimentary gift wrap</span>
+                    </label>
+                  {%- endif -%}
+
+                  {%- if section.settings.show_engraving -%}
+                    <div class="zevara-pdp__gift-field">
+                      <label for="zevara-engraving-{{ section.id }}" class="zevara-pdp__gift-label">Engraving (max 20 characters)</label>
+                      <input
+                        id="zevara-engraving-{{ section.id }}"
+                        type="text"
+                        name="properties[Engraving]"
+                        maxlength="20"
+                        placeholder="e.g. A + K"
+                        class="zevara-pdp__gift-input"
+                      >
+                    </div>
+                  {%- endif -%}
+
+                  {%- if section.settings.show_gift_note -%}
+                    <div class="zevara-pdp__gift-field">
+                      <label for="zevara-gift-note-{{ section.id }}" class="zevara-pdp__gift-label">Gift note (optional)</label>
+                      <textarea
+                        id="zevara-gift-note-{{ section.id }}"
+                        name="properties[Gift note]"
+                        rows="2"
+                        maxlength="250"
+                        placeholder="Write a short message for the recipient..."
+                        class="zevara-pdp__gift-textarea"
+                      ></textarea>
+                    </div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              <div class="zevara-pdp__buttons">
+                <button
+                  type="submit"
+                  name="add"
+                  class="zevara-pdp__add-btn"
+                  data-pdp-submit
+                  {% unless current_variant.available %}disabled{% endunless %}
+                >
+                  <span data-pdp-submit-text>
+                    {%- if current_variant.available -%}
+                      Add to bag — {{ price_formatted }}
+                    {%- else -%}
+                      Sold out
+                    {%- endif -%}
+                  </span>
+                </button>
+
+                {%- if section.settings.show_dynamic_checkout -%}
+                  <div class="zevara-pdp__dynamic-checkout">
+                    {{ form | payment_button }}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endform -%}
+          </product-form>
+
+          {%- comment -%} 2x2 Trust Row {%- endcomment -%}
+          <div class="zevara-pdp__trust">
+            <div class="zevara-pdp__trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <span>{{ section.settings.trust_1 | escape }}</span>
+            </div>
+            <div class="zevara-pdp__trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+              <span>{{ section.settings.trust_2 | escape }}</span>
+            </div>
+            <div class="zevara-pdp__trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+              </svg>
+              <span>{{ section.settings.trust_3 | escape }}</span>
+            </div>
+            <div class="zevara-pdp__trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M19 12H5"/><path d="M12 8c-1.5-3-5-3-5 0s3.5 0 5 0zm0 0c1.5-3 5-3 5 0s-3.5 0-5 0z"/>
+              </svg>
+              <span>{{ section.settings.trust_4 | escape }}</span>
+            </div>
+          </div>
+
+          {%- comment -%} Accordions {%- endcomment -%}
+          <div class="zevara-pdp__accordions">
+            <details class="zevara-pdp__accordion" open>
+              <summary class="zevara-pdp__accordion-trigger">
+                <span>Details</span>
+                <span class="zevara-pdp__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="zevara-pdp__accordion-content rte">
+                {%- if product.description != blank -%}
+                  {{ product.description }}
+                {%- else -%}
+                  <p>{{ section.settings.accordion_details_fallback | escape }}</p>
+                {%- endif -%}
+              </div>
+            </details>
+
+            <details class="zevara-pdp__accordion">
+              <summary class="zevara-pdp__accordion-trigger">
+                <span>Materials &amp; care</span>
+                <span class="zevara-pdp__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="zevara-pdp__accordion-content">
+                <p>{{ section.settings.accordion_materials | escape }}</p>
+              </div>
+            </details>
+
+            <details class="zevara-pdp__accordion">
+              <summary class="zevara-pdp__accordion-trigger">
+                <span>Shipping &amp; returns</span>
+                <span class="zevara-pdp__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="zevara-pdp__accordion-content">
+                <p>{{ section.settings.accordion_shipping | escape }}</p>
+              </div>
+            </details>
+
+            <details class="zevara-pdp__accordion">
+              <summary class="zevara-pdp__accordion-trigger">
+                <span>Certification &amp; warranty</span>
+                <span class="zevara-pdp__accordion-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="zevara-pdp__accordion-content">
+                <p>{{ section.settings.accordion_warranty | escape }}</p>
+              </div>
+            </details>
+          </div>
+
+          {%- comment -%} Pairs well with {%- endcomment -%}
+          {%- if pairs_products != blank and pairs_products.count > 0 -%}
+            <div class="zevara-pdp__pairs">
+              <h2 class="zevara-pdp__pairs-heading">Pairs well with</h2>
+              <div class="zevara-pdp__pairs-list">
+                {%- for pair in pairs_products limit: 2 -%}
+                  {%- assign pair_variant = pair.selected_or_first_available_variant -%}
+                  {%- assign pair_alt = pair.featured_media.alt | default: pair.title | escape -%}
+                  {%- assign pair_form_id = 'zevara-pair-' | append: section.id | append: '-' | append: pair.id -%}
+                  <div class="zevara-pdp__pair-row">
+                    <a href="{{ pair.url }}" class="zevara-pdp__pair-media">
+                      {%- if pair.featured_media != blank -%}
+                        {{
+                          pair.featured_media
+                          | image_url: width: 160
+                          | image_tag:
+                            class: 'zevara-pdp__pair-img',
+                            width: 72,
+                            height: 72,
+                            alt: pair_alt,
+                            loading: 'lazy'
+                        }}
+                      {%- endif -%}
+                    </a>
+                    <div class="zevara-pdp__pair-info">
+                      <a href="{{ pair.url }}" class="zevara-pdp__pair-title">{{ pair.title | escape }}</a>
+                      <span class="zevara-pdp__pair-price">{{ pair.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+                    </div>
+                    {%- if pair.available and pair.variants.size == 1 -%}
+                      <product-form data-section-id="{{ section.id }}">
+                        {%- form 'product', pair, id: pair_form_id, class: 'zevara-pdp__pair-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                          <input type="hidden" name="id" value="{{ pair_variant.id }}">
+                          <button type="submit" name="add" class="zevara-pdp__pair-add" aria-label="Add {{ pair.title | escape }}">+</button>
+                        {%- endform -%}
+                      </product-form>
+                    {%- else -%}
+                      <a href="{{ pair.url }}" class="zevara-pdp__pair-add" aria-label="View {{ pair.title | escape }}">+</a>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Size Guide Modal {%- endcomment -%}
+  {%- if section.settings.show_size_guide -%}
+    <div class="zevara-pdp__modal" id="zevara-size-guide-{{ section.id }}" role="dialog" aria-modal="true" aria-labelledby="zevara-sg-title-{{ section.id }}" hidden>
+      <div class="zevara-pdp__modal-backdrop" data-pdp-size-guide-close></div>
+      <div class="zevara-pdp__modal-panel">
+        <div class="zevara-pdp__modal-head">
+          <h2 id="zevara-sg-title-{{ section.id }}" class="zevara-pdp__modal-title">Size guide</h2>
+          <button type="button" class="zevara-pdp__modal-close" aria-label="Close size guide" data-pdp-size-guide-close>×</button>
+        </div>
+        <div class="zevara-pdp__modal-body">
+          <p>{{ section.settings.size_guide_intro | escape }}</p>
+          <table class="zevara-pdp__sg-table">
+            <thead>
+              <tr><th>Size</th><th>Necklace length</th><th>Ring diameter</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Small / Short</td><td>16 in (choker / collarbone)</td><td>15.7 mm (US 5)</td></tr>
+              <tr><td>Medium / Classic</td><td>18 in (everyday layer)</td><td>16.5 mm (US 6)</td></tr>
+              <tr><td>Large / Long</td><td>20–22 in (statement drop)</td><td>17.3 mm (US 7)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Sticky Mobile Add Bar {%- endcomment -%}
+  <div class="zevara-pdp__sticky-bar" data-pdp-sticky-bar hidden>
+    <div class="zevara-pdp__sticky-info">
+      <span class="zevara-pdp__sticky-title">{{ product.title | escape }}</span>
+      <span class="zevara-pdp__sticky-price" data-pdp-sticky-price>{{ price_formatted }}</span>
+    </div>
+    <button
+      type="button"
+      class="zevara-pdp__sticky-btn"
+      data-pdp-sticky-add
+      {% unless current_variant.available %}disabled{% endunless %}
+    >
+      {% if current_variant.available %}Add{% else %}Sold out{% endif %}
+    </button>
+  </div>
+
+  <script type="application/json" data-pdp-variants-json>
+    [
+      {%- for variant in product.variants -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "price": {{ variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | json }},
+          "compareAtPrice": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | json }}{% else %}null{% endif %},
+          "mediaId": {% if variant.featured_media %}{{ variant.featured_media.id | json }}{% else %}null{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+</section>
+
+<script>
+  (function () {
+    var root = document.getElementById('zevara-pdp-{{ section.id }}');
+    if (!root) return;
+
+    // Gallery
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-pdp-slide]'));
+    var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-pdp-thumb]'));
+    var activeIdx = 0;
+
+    function showSlide(index) {
+      if (!slides.length) return;
+      activeIdx = (index + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === activeIdx); });
+      thumbs.forEach(function (t, i) {
+        var active = i === activeIdx;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () { showSlide(Number(t.getAttribute('data-pdp-thumb'))); });
+    });
+    var prevBtn = root.querySelector('[data-pdp-prev]');
+    var nextBtn = root.querySelector('[data-pdp-next]');
+    if (prevBtn) prevBtn.addEventListener('click', function () { showSlide(activeIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { showSlide(activeIdx + 1); });
+
+    // Quantity
+    var qtyInput = root.querySelector('[data-pdp-qty-input]');
+    var qtyMinus = root.querySelector('[data-pdp-qty-minus]');
+    var qtyPlus = root.querySelector('[data-pdp-qty-plus]');
+    if (qtyMinus && qtyInput) {
+      qtyMinus.addEventListener('click', function () {
+        var v = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+        qtyInput.value = v;
+      });
+    }
+    if (qtyPlus && qtyInput) {
+      qtyPlus.addEventListener('click', function () {
+        qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+      });
+    }
+
+    // Variants
+    var jsonEl = root.querySelector('[data-pdp-variants-json]');
+    var variants = jsonEl ? JSON.parse(jsonEl.textContent) : [];
+    var optionGroups = Array.prototype.slice.call(root.querySelectorAll('.zevara-pdp__option-group'));
+    var selectedOptions = optionGroups.map(function (g) {
+      var active = g.querySelector('.zevara-pdp__pill.is-selected');
+      return active ? active.getAttribute('data-option-value') : '';
+    });
+
+    var idInput = root.querySelector('[data-pdp-variant-id]');
+    var priceEl = root.querySelector('[data-pdp-price]');
+    var compareEl = root.querySelector('[data-pdp-compare]');
+    var saleBadge = root.querySelector('[data-pdp-badge-sale]');
+    var soldBadge = root.querySelector('[data-pdp-badge-soldout]');
+    var submitBtn = root.querySelector('[data-pdp-submit]');
+    var submitText = root.querySelector('[data-pdp-submit-text]');
+    var stickyPrice = root.querySelector('[data-pdp-sticky-price]');
+    var stickyBtn = root.querySelector('[data-pdp-sticky-add]');
+
+    function updateVariant() {
+      if (!optionGroups.length || !variants.length) return;
+      var match = variants.find(function (v) {
+        return v.options.every(function (opt, i) { return opt === selectedOptions[i]; });
+      });
+      if (!match) return;
+      if (idInput) idInput.value = match.id;
+      if (priceEl) priceEl.textContent = match.price;
+      if (stickyPrice) stickyPrice.textContent = match.price;
+      if (compareEl) {
+        if (match.compareAtPrice) {
+          compareEl.textContent = match.compareAtPrice;
+          compareEl.hidden = false;
+        } else {
+          compareEl.hidden = true;
+        }
+      }
+      if (saleBadge) saleBadge.hidden = !(match.available && match.compareAtPrice);
+      if (soldBadge) soldBadge.hidden = match.available;
+      if (submitBtn) submitBtn.disabled = !match.available;
+      if (submitText) submitText.textContent = match.available ? ('Add to bag — ' + match.price) : 'Sold out';
+      if (stickyBtn) {
+        stickyBtn.disabled = !match.available;
+        stickyBtn.textContent = match.available ? 'Add' : 'Sold out';
+      }
+      if (match.mediaId) {
+        var idx = slides.findIndex(function (s) { return s.getAttribute('data-media-id') === String(match.mediaId); });
+        if (idx >= 0) showSlide(idx);
+      }
+    }
+
+    optionGroups.forEach(function (group, gIdx) {
+      var pills = group.querySelectorAll('.zevara-pdp__pill');
+      var labelEl = group.querySelector('[data-selected-label="' + gIdx + '"]');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var val = pill.getAttribute('data-option-value');
+          selectedOptions[gIdx] = val;
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.classList.toggle('is-selected', active);
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          if (labelEl) labelEl.textContent = val;
+          updateVariant();
+        });
+      });
+    });
+
+    // Size guide modal
+    var modal = root.querySelector('.zevara-pdp__modal');
+    var openSg = root.querySelector('[data-pdp-size-guide-open]');
+    var closeSgs = root.querySelectorAll('[data-pdp-size-guide-close]');
+    if (modal && openSg) {
+      openSg.addEventListener('click', function () { modal.hidden = false; });
+      closeSgs.forEach(function (el) { el.addEventListener('click', function () { modal.hidden = true; }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) modal.hidden = true; });
+    }
+
+    // Sticky mobile add bar
+    var stickyBar = root.querySelector('[data-pdp-sticky-bar]');
+    if (stickyBar && submitBtn && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var isMobile = window.matchMedia('(max-width: 989px)').matches;
+          stickyBar.hidden = !(isMobile && !entry.isIntersecting && entry.boundingClientRect.top < 0);
+        });
+      }, { threshold: 0 });
+      observer.observe(submitBtn);
+    }
+    if (stickyBtn && submitBtn) {
+      stickyBtn.addEventListener('click', function () {
+        if (!submitBtn.disabled) submitBtn.click();
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "ZEVARA Main Product",
+  "tag": "div",
+  "class": "zevara-main-product-section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_override",
+      "label": "Eyebrow override",
+      "info": "Leave blank to show the product's collection or type."
+    },
+    {
+      "type": "text",
+      "id": "instalment_note",
+      "label": "Instalment note",
+      "default": "EMI options available at checkout"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show Buy it now button",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_guide",
+      "label": "Show size guide link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "size_guide_intro",
+      "label": "Size guide intro text",
+      "default": "Measure gently with a flexible tape or match an existing piece you love."
+    },
+    {
+      "type": "header",
+      "content": "Gift options (line item properties)"
+    },
+    {
+      "type": "paragraph",
+      "content": "Note: These fields attach free line item properties to the order. To charge for gift wrap or engraving, create a separate product/variant."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_note",
+      "label": "Show gift note textarea",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_wrap",
+      "label": "Show gift wrap checkbox",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_engraving",
+      "label": "Show engraving input (max 20 chars)",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Trust row (2x2)"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "Trust item 1",
+      "default": "Ships in 1-2 business days"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "Trust item 2",
+      "default": "Free shipping over ₹2,999"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "Trust item 3",
+      "default": "30-day returns"
+    },
+    {
+      "type": "text",
+      "id": "trust_4",
+      "label": "Trust item 4",
+      "default": "Free gift note at checkout"
+    },
+    {
+      "type": "header",
+      "content": "Accordions"
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_details_fallback",
+      "label": "Details fallback",
+      "default": "Waterproof, sweat-proof, and hypoallergenic everyday jewellery crafted for effortless layering."
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_materials",
+      "label": "Materials & care",
+      "default": "18k gold PVD over 316L stainless steel / sterling silver. Rinse gently with warm water and pat dry with a soft cloth."
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_shipping",
+      "label": "Shipping & returns",
+      "default": "Dispatched within 1-2 business days across India. Free shipping over ₹2,999 and easy 30-day returns."
+    },
+    {
+      "type": "textarea",
+      "id": "accordion_warranty",
+      "label": "Certification & warranty",
+      "default": "Covered by our 2-year colour & finish warranty on every single piece."
+    },
+    {
+      "type": "header",
+      "content": "Pairs well with"
+    },
+    {
+      "type": "product_list",
+      "id": "pairs_well_products",
+      "label": "Complementary products (max 2)",
+      "limit": 2
+    }
+  ]
+}
+{% endschema %}

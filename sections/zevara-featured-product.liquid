@@ -1,0 +1,337 @@
+{%- liquid
+  assign featured_product = section.settings.product
+  assign has_real_product = false
+  if featured_product != blank and featured_product.id != blank
+    assign has_real_product = true
+  endif
+
+  assign default_body = 'The chain everyone layers. Adjustable 16-18 in, a lobster clasp you can do up one-handed, and a finish that holds up in water.'
+  assign display_title = section.settings.heading_override
+  if display_title == blank
+    if has_real_product
+      assign display_title = featured_product.title
+    else
+      assign display_title = 'Paperclip Chain Necklace'
+    endif
+  endif
+
+  assign display_body = section.settings.description_override
+  if display_body == blank
+    if has_real_product and featured_product.description != blank
+      assign display_body = featured_product.description | strip_html | truncate: 220
+    else
+      assign display_body = default_body
+    endif
+  endif
+
+  assign btn_label = section.settings.button_label | default: 'Add to bag'
+  assign media_image = section.settings.image_override
+  if media_image == blank and has_real_product
+    assign media_image = featured_product.featured_media
+  endif
+
+  assign media_alt = display_title | escape
+  if media_image != blank and media_image.alt != blank
+    assign media_alt = media_image.alt | escape
+  endif
+
+  assign current_variant = null
+  assign option_name = 'Length'
+  assign has_size_option = false
+  assign size_option_index = -1
+  assign size_option_values = null
+  assign product_form_id = 'zevara-featured-form-' | append: section.id
+
+  if has_real_product
+    assign current_variant = featured_product.selected_or_first_available_variant
+    for option in featured_product.options_with_values
+      assign opt_down = option.name | downcase
+      if opt_down contains 'length' or opt_down contains 'size'
+        assign has_size_option = true
+        assign option_name = option.name
+        assign size_option_index = forloop.index0
+        assign size_option_values = option.values
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if has_real_product -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  id="zevara-featured-{{ section.id }}"
+  class="zevara-featured color-{{ section.settings.color_scheme }}"
+  data-section-id="{{ section.id }}"
+>
+  <div class="zevara-featured__inner">
+    <div class="zevara-featured__media">
+      {%- if media_image != blank -%}
+        {{
+          media_image
+          | image_url: width: 1296
+          | image_tag:
+            class: 'zevara-featured__image',
+            widths: '350, 550, 648, 900, 1296',
+            sizes: '(min-width: 990px) 648px, calc(100vw - 40px)',
+            width: 648,
+            height: 648,
+            alt: media_alt,
+            loading: 'lazy'
+        }}
+      {%- else -%}
+        <div class="zevara-featured__placeholder" role="img" aria-label="{{ media_alt }}"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="zevara-featured__details">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zevara-featured__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+
+      <h2 class="zevara-featured__heading">
+        {%- if has_real_product -%}
+          <a href="{{ featured_product.url }}" class="zevara-featured__heading-link">{{ display_title | escape }}</a>
+        {%- else -%}
+          {{ display_title | escape }}
+        {%- endif -%}
+      </h2>
+
+      <div class="zevara-featured__price-row" aria-live="polite" data-featured-price-row>
+        {%- if has_real_product -%}
+          <span class="zevara-featured__price" data-featured-price>{{ current_variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}</span>
+          <s
+            class="zevara-featured__compare-price"
+            data-featured-compare
+            {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+          >
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              {{ current_variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' }}
+            {%- endif -%}
+          </s>
+        {%- else -%}
+          <span class="zevara-featured__price">₹3,499</span>
+        {%- endif -%}
+      </div>
+
+      {%- if display_body != blank -%}
+        <p class="zevara-featured__body">{{ display_body | escape }}</p>
+      {%- endif -%}
+
+      <div class="zevara-featured__option">
+        <p class="zevara-featured__option-label">{{ option_name | escape }}</p>
+        <div class="zevara-featured__pills" role="group" aria-label="{{ option_name | escape }}">
+          {%- if has_real_product and has_size_option and size_option_values.size > 0 -%}
+            {%- for val in size_option_values -%}
+              {%- liquid
+                assign is_selected = false
+                if current_variant.options[size_option_index] == val
+                  assign is_selected = true
+                endif
+              -%}
+              <button
+                type="button"
+                class="zevara-featured__pill{% if is_selected %} is-selected{% endif %}"
+                aria-pressed="{{ is_selected }}"
+                data-featured-option-value="{{ val | escape }}"
+              >
+                {{ val | escape }}
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            <button
+              type="button"
+              class="zevara-featured__pill is-selected"
+              aria-pressed="true"
+              data-featured-visual-pill
+            >
+              16-18 in
+            </button>
+            <button
+              type="button"
+              class="zevara-featured__pill"
+              aria-pressed="false"
+              data-featured-visual-pill
+            >
+              20-22 in
+            </button>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- if has_real_product -%}
+        <product-form data-section-id="{{ section.id }}" class="zevara-featured__form-wrap">
+          {%- form 'product', featured_product, id: product_form_id, class: 'zevara-featured__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-featured-variant-id>
+            <input type="hidden" name="quantity" value="1">
+            <button
+              type="submit"
+              name="add"
+              class="zevara-featured__submit"
+              data-featured-submit
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              <span data-featured-submit-text>
+                {%- if current_variant.available -%}
+                  {{ btn_label | escape }}
+                {%- else -%}
+                  Sold out
+                {%- endif -%}
+              </span>
+            </button>
+          {%- endform -%}
+        </product-form>
+
+        {%- if has_size_option -%}
+          <script type="application/json" data-featured-variants>
+            [
+              {%- for variant in featured_product.variants -%}
+                {
+                  "id": {{ variant.id }},
+                  "option": {{ variant.options[size_option_index] | json }},
+                  "price": {{ variant.price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | json }},
+                  "compareAtPrice": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money_without_trailing_zeros | replace: 'Rs. ', '₹' | json }}{% else %}null{% endif %},
+                  "available": {{ variant.available | json }}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          </script>
+        {%- endif -%}
+      {%- else -%}
+        <button
+          type="button"
+          class="zevara-featured__submit"
+          disabled
+          aria-disabled="true"
+        >
+          {{ btn_label | escape }}
+        </button>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if has_real_product and has_size_option -%}
+  <script>
+    (function () {
+      var section = document.getElementById('zevara-featured-{{ section.id }}');
+      if (!section) return;
+      var dataEl = section.querySelector('[data-featured-variants]');
+      if (!dataEl) return;
+      var variants = JSON.parse(dataEl.textContent);
+      var pills = section.querySelectorAll('[data-featured-option-value]');
+      var idInput = section.querySelector('[data-featured-variant-id]');
+      var priceEl = section.querySelector('[data-featured-price]');
+      var compareEl = section.querySelector('[data-featured-compare]');
+      var submitBtn = section.querySelector('[data-featured-submit]');
+      var submitText = section.querySelector('[data-featured-submit-text]');
+      var defaultLabel = {{ btn_label | json }};
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var chosen = pill.getAttribute('data-featured-option-value');
+          var match = variants.find(function (v) { return v.option === chosen; });
+          if (!match) return;
+
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.classList.toggle('is-selected', active);
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+
+          if (idInput) idInput.value = match.id;
+          if (priceEl) priceEl.textContent = match.price;
+          if (compareEl) {
+            if (match.compareAtPrice) {
+              compareEl.textContent = match.compareAtPrice;
+              compareEl.hidden = false;
+            } else {
+              compareEl.textContent = '';
+              compareEl.hidden = true;
+            }
+          }
+          if (submitBtn) submitBtn.disabled = !match.available;
+          if (submitText) submitText.textContent = match.available ? defaultLabel : 'Sold out';
+        });
+      });
+    })();
+  </script>
+{%- else -%}
+  <script>
+    (function () {
+      var section = document.getElementById('zevara-featured-{{ section.id }}');
+      if (!section) return;
+      var pills = section.querySelectorAll('[data-featured-visual-pill]');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          pills.forEach(function (p) {
+            var active = p === pill;
+            p.classList.toggle('is-selected', active);
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "ZEVARA Featured Product",
+  "tag": "div",
+  "class": "zevara-featured-product-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FEATURED"
+    },
+    {
+      "type": "text",
+      "id": "heading_override",
+      "label": "Heading override",
+      "info": "Optional. Leave blank to use the product title."
+    },
+    {
+      "type": "textarea",
+      "id": "description_override",
+      "label": "Description override",
+      "info": "Optional. Leave blank to use the product description."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Add to bag"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_override",
+      "label": "Image override",
+      "info": "Optional. Overrides the product featured image."
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Featured Product"
+    }
+  ]
+}
+{% endschema %}

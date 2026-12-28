@@ -1,0 +1,194 @@
+<section
+  id="zevara-chips-{{ section.id }}"
+  class="zevara-chips color-{{ section.settings.color_scheme }}"
+  style="
+    --zevara-chips-pt-desktop: {{ section.settings.padding_top_desktop }}px;
+    --zevara-chips-pt-mobile: {{ section.settings.padding_top_mobile }}px;
+  "
+  aria-label="Shop by category"
+>
+  <div class="zevara-chips__track" role="list">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign chip_label = block.settings.label
+        assign chip_alt = block.settings.alt_text | default: block.settings.image.alt | default: chip_label | escape
+        assign chip_link = block.settings.link | default: '#'
+        assign chip_bg = block.settings.placeholder_color | default: '#F0DED6'
+      -%}
+      <div class="zevara-chips__item" role="listitem" {{ block.shopify_attributes }}>
+        <a
+          href="{{ chip_link }}"
+          class="zevara-chips__link"
+          {% if block.settings.link == blank %}aria-disabled="true"{% endif %}
+        >
+          <span class="zevara-chips__circle" style="background-color: {{ chip_bg }};">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 384
+                | image_tag:
+                  class: 'zevara-chips__image',
+                  widths: '168, 256, 384',
+                  sizes: '(min-width: 990px) 128px, 84px',
+                  width: 128,
+                  height: 128,
+                  alt: chip_alt,
+                  loading: 'lazy'
+              }}
+            {%- endif -%}
+          </span>
+          {%- if chip_label != blank -%}
+            <span class="zevara-chips__label">{{ chip_label | escape }}</span>
+          {%- endif -%}
+        </a>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Category Chips",
+  "tag": "div",
+  "class": "zevara-category-chips-section",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding (desktop)",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding (mobile)",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_chip",
+      "name": "Category chip",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Category"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Image alt text",
+          "info": "Optional. Overrides the image's default alt text."
+        },
+        {
+          "type": "color",
+          "id": "placeholder_color",
+          "label": "Placeholder background color",
+          "default": "#F0DED6"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Category Chips",
+      "blocks": [
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Huggies",
+            "link": "shopify://collections/earrings",
+            "placeholder_color": "#F0DED6"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Studs",
+            "link": "shopify://collections/earrings",
+            "placeholder_color": "#EBD5CB"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Necklaces",
+            "link": "shopify://collections/necklaces",
+            "placeholder_color": "#E2C6B9"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Chains",
+            "link": "shopify://collections/necklaces",
+            "placeholder_color": "#F3E3DC"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Rings",
+            "link": "shopify://collections/rings",
+            "placeholder_color": "#DCBBAD"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Bracelets",
+            "link": "shopify://collections/bracelets",
+            "placeholder_color": "#EEDAD1"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Charms",
+            "link": "shopify://collections/necklaces",
+            "placeholder_color": "#E6CDC1"
+          }
+        },
+        {
+          "type": "category_chip",
+          "settings": {
+            "label": "Gift sets",
+            "link": "shopify://collections/gifts",
+            "placeholder_color": "#F2E1DA"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

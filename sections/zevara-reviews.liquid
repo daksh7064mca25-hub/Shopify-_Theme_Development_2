@@ -1,0 +1,134 @@
+<section
+  id="zevara-reviews-{{ section.id }}"
+  class="zevara-reviews color-{{ section.settings.color_scheme }}"
+>
+  <div class="zevara-reviews__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="zevara-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="zevara-reviews__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign star_count = block.settings.stars | default: 5 -%}
+        <article class="zevara-reviews__card" role="listitem" {{ block.shopify_attributes }}>
+          <div class="zevara-reviews__stars" aria-label="{{ star_count }} out of 5 stars">
+            {%- for i in (1..star_count) -%}
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M8 1.33l2.06 4.17 4.61.67-3.34 3.25.79 4.59L8 11.84l-4.12 2.17.79-4.59L1.33 6.17l4.61-.67L8 1.33z"/>
+              </svg>
+            {%- endfor -%}
+          </div>
+
+          {%- if block.settings.quote != blank -%}
+            <blockquote class="zevara-reviews__quote">“{{ block.settings.quote | escape }}”</blockquote>
+          {%- endif -%}
+
+          {%- if block.settings.author != blank -%}
+            <p class="zevara-reviews__author">
+              {{ block.settings.author | escape }}{% if block.settings.badge != blank %} · {{ block.settings.badge | escape }}{% endif %}
+            </p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ZEVARA Reviews",
+  "tag": "div",
+  "class": "zevara-reviews-section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Note: Replace demo reviews with real customer reviews before launch."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In their words"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "I have not taken these huggies off since they arrived. Shower, gym, sleep — they still look brand new."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Reviewer name",
+          "default": "Priya M."
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Verified label",
+          "default": "Verified buyer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ZEVARA Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "I have not taken these huggies off since they arrived. Shower, gym, sleep — they still look brand new.",
+            "author": "Priya M.",
+            "badge": "Verified buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Ordered the paperclip chain as a birthday gift and kept one for myself. The packaging felt genuinely special.",
+            "author": "Sofia R.",
+            "badge": "Verified buyer"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "quote": "Finally gold jewellery that does not turn my skin green. Subtle, elevated and easy to layer every day.",
+            "author": "Amara K.",
+            "badge": "Verified buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
